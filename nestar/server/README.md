@@ -37,18 +37,7 @@ Press Ctrl+C in the server's window to stop it. The PET keeps running.
 
 ## Commands on the PET
 
-| Command | What it does |
-|---|---|
-| `@DIR` | List the programs. `@DIR"H*"` lists only names that start with H. |
-| `@LOAD"NAME"` | Load a program |
-| `@RUN"NAME"` | Load a program and run it. `@RUN` alone runs the first one. |
-| `@SAVE"NAME"` | Save the program that is in the PET |
-| `@REPLACE"NAME"` | Save it over an existing program |
-| `@LOSE"NAME"` | Delete a program. **This deletes the file from your computer.** |
-| `@OFF` | Turn the network off, so that LOAD and SAVE work with local devices |
-| `@IEEE` | Remove the Nestar commands completely. `SYS37376` brings them back. |
-
-Add `,2` to use disk 2, as in `@LOAD"NAME",2`. In every command except `@SAVE` and `@REPLACE`, `?` stands for any one character and `*` for the rest of the name.
+[USAGE.md](../USAGE.md) explains all the `@` commands. Note that `@LOSE` deletes files from your computer.
 
 ## Good to know
 
