@@ -180,7 +180,7 @@ def connect(host="127.0.0.1", port=6502):
         except ConnectionRefusedError:
             if not waiting:
                 print("Waiting for VICE. Start it with:")
-                print('  xpet -model 3032 -rom9 "pet 9000-9fff.rom" '
-                      "-binarymonitor")
+                print("  xpet -model 3032 -keyboardtype 4 -keymap 0 "
+                      '-rom9 "pet 9000-9fff.rom" -binarymonitor')
                 waiting = True
             time.sleep(0.5)
