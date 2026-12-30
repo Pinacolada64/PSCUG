@@ -14,7 +14,7 @@ You need two terminal windows.
 1. In the `nestar` folder, start a PET with BASIC 2.0 and the Nestar ROM:
 
    ```
-   xpet -model 3032 -rom9 "pet 9000-9fff.rom" -binarymonitor
+   xpet -model 3032 -keyboardtype 4 -keymap 0 -rom9 "pet 9000-9fff.rom" -binarymonitor
    ```
 
 2. In the `nestar/server` folder, start the server:
@@ -52,6 +52,7 @@ Add `,2` to use disk 2, as in `@LOAD"NAME",2`. In every command except `@SAVE` a
 
 ## Good to know
 
+* If you cannot type `@`, check that VICE was started with `-keyboardtype 4 -keymap 0`. Then Shift+2 types `@` on a US keyboard. With VICE's "positional" keymap (`-keymap 1`), use the backtick key instead.
 * It must be BASIC 2.0. With BASIC 4.0, the `@` commands give ?SYNTAX ERROR.
 * Names on the PET have up to 16 characters, in capitals. Files with longer names, or with characters that Cluster/One does not allow, are not listed.
 * A name such as `A/B` is stored as `A%2FB.prg`, because `/` cannot be part of a file name.
