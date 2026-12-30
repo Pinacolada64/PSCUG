@@ -9,6 +9,8 @@ spec: comma-separated parts, "source:program:velocity[:octave]"
   octave    semitones to move it, for doubling a part: 12, -12
 A part may be listed more than once: that is how voices are doubled.  Every
 spec entry gets its own channel, 1, 2, 3 ...  bpm replaces the file's tempo.
+To play the file several times (verses), give one spec per verse with " / "
+between them.
 The counterpart for files with too many voices is reduce6.py.
 """
 import sys
@@ -50,25 +52,35 @@ def split(ns):
             out[v].append(n)
     return out
 
+sounding = [n for ns in notes.values() for n in ns if n[1] is not None]
+period = max(n[1] for n in sounding) - min(n[0] for n in sounding)   # one verse
+verses = spec.split('/')
+
 ev = []                                       # (tick, order, bytes): 0 setup, 1 off, 2 on
-for c, item in enumerate(spec.split(',')):
-    f = item.split(':')
-    voice = f[0][-1] if f[0][-1] in 'tb' else ''
-    ns = notes[int(f[0].rstrip('tb')) - 1]
-    if voice:
-        ns = split(ns)[voice]
-    program, vel, shift = int(f[1]), int(f[2]), int(f[3]) if len(f) > 3 else 0
-    assert c != 9, 'channel 10 is drums'
-    ev.append((0, 0, bytes([0xc0 | c, program])))
-    for s, e, p in ns:
-        if e is None or e <= s:
-            continue
-        ev += [(s, 2, bytes([0x90 | c, p + shift, vel])), (e, 1, bytes([0x80 | c, p + shift, 0]))]
-    ps = [n[2] + shift for n in ns]
-    print(f'  ch{c+1} from {f[0]:>3} program {program:3} velocity {vel:3}: {len(ns):4} notes, range {min(ps)}-{max(ps)}')
+for v, verse in enumerate(verses):
+    at = v * period                           # a pickup starts as the last note ends
+    start = min(n[0] for n in sounding) + at if v else 0
+    if len(verses) > 1:
+        print(f' verse {v+1}:')
+    for c, item in enumerate(verse.strip().split(',')):
+        f = item.split(':')
+        voice = f[0][-1] if f[0][-1] in 'tb' else ''
+        ns = notes[int(f[0].rstrip('tb')) - 1]
+        if voice:
+            ns = split(ns)[voice]
+        program, vel, shift = int(f[1]), int(f[2]), int(f[3]) if len(f) > 3 else 0
+        assert c != 9, 'channel 10 is drums'
+        ev.append((start, 0, bytes([0xc0 | c, program])))
+        for s, e, p in ns:
+            if e is None or e <= s:
+                continue
+            ev += [(at + s, 2, bytes([0x90 | c, p + shift, vel])), (at + e, 1, bytes([0x80 | c, p + shift, 0]))]
+        ps = [n[2] + shift for n in ns]
+        print(f'  ch{c+1} from {f[0]:>3} program {program:3} velocity {vel:3}: {len(ns):4} notes, range {min(ps)}-{max(ps)}')
 if BPM:
     tempos = [(0, round(60e6 / BPM).to_bytes(3, 'big'))]
-ev += [(t, 0, b'\xff\x51\x03' + b) for t, b in dict(tempos).items()]
+ev += [(t + v * period, 0, b'\xff\x51\x03' + b) for t, b in dict(tempos).items()
+       for v in range(len(verses)) if t or not v]
 ev.sort(key=lambda e: e[:2])
 
 held = 0; peak = 0

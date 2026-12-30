@@ -122,7 +122,20 @@ python3 fill6.py minuit6.mid o-holy-night-6voice.mid "2:73:115,4:0:85,3:48:80" \
 ```
 
 The `fill6.py` spec is a list of `source:program:velocity[:octave]`, described
-at the top of the script.
+at the top of the script; ` / ` separates verses.
+
+**`christmas-bells-6voice.mid`** — *I Heard the Bells on Christmas Day*, words
+by Henry W. Longfellow (1864), tune "Waltham" by John Baptiste Calkin (1872).
+Made from the MIDI file at
+[Timeless Truths](https://library.timelesstruths.org/music/I_Heard_the_Bells_on_Christmas_Day/),
+which marks words and music as public domain. The tune is played three times,
+as three verses with different instruments:
+
+```
+python3 fill6.py I_Heard_the_Bells_on_Christmas_Day.mid christmas-bells-6voice.mid \
+    "1t:14:100,1b:48:65,4t:48:65,4b:19:80,1t:14:60:12,4b:48:60:-12 / 1t:73:110,1b:48:75,4t:48:75,4b:19:95,1t:14:65:12,4b:19:70:-12 / 1t:56:115,1b:19:90,4t:19:90,4b:19:105,1t:73:85:12,4b:19:90:-12" \
+    "I Heard the Bells on Christmas Day (Calkin) - 6 voices for midi.prg"
+```
 
 **`russian-lullaby-6voice.mid`** — *Russian Lullaby* by Irving Berlin (1927),
 transcribed for this project from the original sheet music (ukulele
