@@ -124,6 +124,18 @@ python3 fill6.py minuit6.mid o-holy-night-6voice.mid "2:73:115,4:0:85,3:48:80" \
 The `fill6.py` spec is a list of `source:program:velocity[:octave]`, described
 at the top of the script.
 
+**`russian-lullaby-6voice.mid`** — *Russian Lullaby* by Irving Berlin (1927),
+transcribed for this project from the original sheet music (ukulele
+arrangement by May Singhi Breen), scanned by
+[Arizona State University](https://prism.lib.asu.edu/items/109021). It is in the
+public domain in the United States, but still under copyright in many other
+countries, including Canada and the EU. The notes are written out bar by bar in
+`russian-lullaby.py`, which makes the file:
+
+```
+python3 russian-lullaby.py russian-lullaby-6voice.mid
+```
+
 **`penny-lane-6voice.mid`** (not included in this repository) — *Penny Lane*
 by John Lennon and Paul McCartney (The Beatles, 1967). The song is under
 copyright, so the reduction is not distributed here; recreate it for personal
