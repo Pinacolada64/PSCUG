@@ -9,6 +9,12 @@ Clients are called "drones," while the server is called the "Queen."
 More information here: https://archive.org/details/nestar-systems
 
 
+## Python server
+
+The [server](./server) folder has a file server written in Python. It lets a PET with this ROM, running in the VICE emulator, load and save programs in a folder on your computer.
+
+[PROTOCOL.md](./PROTOCOL.md) describes how the PET and the server talk to each other.
+
 ## Disassembly
 
 [nestar-pet-rom.asm](./nestar-pet-rom.asm) is a commented disassembly of the ROM. To build it and check that the result is identical to the original, install [64tass](https://tass64.sourceforge.net/) and type `make` in this directory.
