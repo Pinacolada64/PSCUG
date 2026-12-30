@@ -11,6 +11,9 @@ velocity, drums on channel 10 and a MIDI monitor.
 | `make` | Builds `midi.prg` with C64List 4.06, makes VICE labels, and runs `check-branches.py` |
 | `make vice` | Runs it in VICE 3.10 with a MIDI cartridge and a second SID at `$D420` (`make vice SID2_ADDR=` for mono) |
 | `make demo` | Records a demo video (`midi-demo-*.mp4`): plays a song and shows the keyboards, monitor, instruments and labels (`make demo SONG=jesu-joy-6voice.mid` for another song) |
+| `./play.sh` | Plays the prebuilt `midi.prg` from an on-screen piano: starts VICE with two SIDs, opens VMPK and connects them (needs `vmpk` and a MIDI-enabled `x64sc`; `VICE=/path/to/x64sc ./play.sh` for another one). The second SID is at `$DF00`, which `midi.prg` detects more reliably than `$D420` |
+| `./play.sh jesu-joy-6voice.mid` | The same, then plays the song into VICE (several songs play in turn) |
+| `aplaymidi -p VICE song.mid` | Plays a song into a VICE that is already running |
 
 Keys: **F1** MIDI interface, **1–8** instrument, **CTRL-K** upper keyboard,
 **CTRL-I** MIDI monitor, **CTRL-L** note labels, **RUN/STOP** exit.
@@ -25,6 +28,7 @@ Keys: **F1** MIDI interface, **1–8** instrument, **CTRL-K** upper keyboard,
 | `reduce6.py` | Reduces a multi-part MIDI file to 6 simultaneous notes for the player |
 | `fix-vice-avi.sh` | Repairs the sound in VICE 3.10 ZMBV/AVI recordings |
 | `demo.sh` | The demo recorder behind `make demo` (needs ffmpeg, xdotool, aplaymidi, pactl; keep the VICE window visible) |
+| `play.sh` | Launcher for VICE + VMPK (above) |
 | `*.mid` | Test songs (below) |
 | `midi.prg` | Prebuilt program, for running without C64List: `LOAD"MIDI",8` then `RUN` |
 
