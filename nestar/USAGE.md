@@ -32,7 +32,7 @@ When you list, load, run or delete, you can leave part of a name out:
 * `?` stands for any one character. `@LOAD"?ELLO"` loads HELLO.
 * `*` stands for the rest of the name. `@DIR"H*"` lists every name that starts with H.
 
-If several programs match, `@LOAD`, `@RUN` and `@LOSE` use the first one.
+If several programs match, `@LOAD`, `@RUN` and `@LOSE` use the first one that `@DIR` lists.
 
 ## The commands
 
@@ -44,7 +44,7 @@ If several programs match, `@LOAD`, `@RUN` and `@LOSE` use the first one.
 
 **`@SAVE`** will not overwrite a program. If the name is taken, you see ALREADY THERE. Use `@REPLACE` if you do want to overwrite it.
 
-**`@LOSE`** deletes the file from the computer running the server, and it does not ask first. Be careful with `*`: `@LOSE"H*"` deletes the first program that starts with H.
+**`@LOSE`** deletes the file from the computer running the server, and it does not ask first. Be careful with `*`: `@LOSE"H*"` deletes the first match.
 
 **`@OFF`** is needed before the PET's own `LOAD`, `SAVE` and `VERIFY`, which give ?SYNTAX ERROR while the network is on. The next `@` command turns the network on again.
 
