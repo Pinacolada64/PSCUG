@@ -18,6 +18,36 @@ velocity, drums on channel 10 and a MIDI monitor.
 Keys: **F1** MIDI interface, **1–8** instrument, **CTRL-K** upper keyboard,
 **CTRL-I** MIDI monitor, **CTRL-L** note labels, **RUN/STOP** exit.
 
+### Running VICE by hand
+
+This is what `play.sh` runs:
+
+```bash
+x64sc +saveres -midi -miditype 2 -sidextra 1 -sid2address 0xdf00 -soundoutput 2 -autostartprgmode 1 -autostart midi.prg
+```
+
+| Option | What it does | Needed? |
+|---|---|---|
+| `-midi` | Turns on the MIDI cartridge | Yes |
+| `-miditype 2` | Datel interface, which `midi.prg` expects at startup (**F1** switches) | Yes |
+| `-sidextra 1` | Adds a second SID | For 6 voices; 3 without it |
+| `-sid2address 0xdf00` | Second SID at `$DF00`, where `midi.prg` looks first | With the second SID |
+| `-soundoutput 2` | Forces stereo output | Optional |
+| `-autostartprgmode 1` | Loads the program straight into memory | If your VICE settings have no drive 8 |
+| `-autostart midi.prg` | Loads and runs the program | Or load it yourself |
+| `+saveres` | Doesn't save these settings when VICE exits | Optional |
+
+VICE must be built with MIDI support (`./configure --enable-midi`). If this
+prints nothing, yours isn't:
+
+```bash
+x64sc -help | grep miditype
+```
+
+Then send VICE some notes: play a song with `aplaymidi -p VICE song.mid`, or
+open VMPK, go to Edit > MIDI Connections, set the MIDI OUT driver to ALSA and
+pick VICE.
+
 ## Files
 
 | File | Purpose |
