@@ -75,8 +75,10 @@ wait_port() {
 }
 
 # +saveres: these settings are for this run only, your saved ones stay as is.
+# -autostartprgmode 1 puts the program straight into memory: the other ways need
+# a drive 8, and VICE quits if your saved settings have none.
 "$VICE" +saveres -midi -miditype 2 -sidextra 1 -sid2address "$SID2_ADDR" \
-    -soundoutput 2 -autostart "$PRG" >/dev/null 2>&1 &
+    -soundoutput 2 -autostartprgmode 1 -autostart "$PRG" >/dev/null 2>&1 &
 VPID=$!
 VSTART=$SECONDS
 VPORT=$(wait_port -o "$VPID") || die "VICE did not open a MIDI port"

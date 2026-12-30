@@ -26,6 +26,7 @@ Keys: **F1** MIDI interface, **1–8** instrument, **CTRL-K** upper keyboard,
 | `check-branches.py` | Fails the build on out-of-range 6502 branches, which C64List assembles silently |
 | `midiscan.py` | Prints a MIDI file's tracks, channels, programs, note ranges and polyphony |
 | `reduce6.py` | Reduces a multi-part MIDI file to 6 simultaneous notes for the player |
+| `fill6.py` | The opposite: fills 2–5 part files out to 6 voices by doubling parts, and sets tempo and balance |
 | `fix-vice-avi.sh` | Repairs the sound in VICE 3.10 ZMBV/AVI recordings |
 | `demo.sh` | The demo recorder behind `make demo` (needs ffmpeg, xdotool, aplaymidi, pactl; keep the VICE window visible) |
 | `play.sh` | Launcher for VICE + VMPK (above) |
@@ -53,6 +54,45 @@ python3 reduce6.py Jesu-Joy-Of-Man-Desiring-1.mid jesu-joy-6voice.mid \
     "4:0:73,2:1:68,3:2:48,5:3:19,1:4:48" \
     "Jesu, Joy of Man's Desiring (Bach) - 6 voices for midi.prg"
 ```
+
+**Hymns**, made from MIDI files of the [Mutopia Project](https://www.mutopiaproject.org/),
+which lists each of them as public domain:
+
+| File | Music | Mutopia source |
+|---|---|---|
+| `sheep-may-safely-graze-6voice.mid` | *Sheep May Safely Graze*, J. S. Bach (BWV 208) | [Sheep.mid](https://www.mutopiaproject.org/ftp/BachJS/BWV208/Sheep/Sheep.mid) |
+| `o-holy-night-6voice.mid` | *O Holy Night* (*Minuit, chrétiens*), Adolphe Adam | [minuit_chretiens.mid](https://www.mutopiaproject.org/ftp/AdamA/minuit_chretiens/minuit_chretiens.mid) |
+| `holy-holy-holy-6voice.mid` | *Holy, Holy, Holy* (Nicaea), J. B. Dykes | [nicaea.mid](https://www.mutopiaproject.org/ftp/DykesJB/nicaea/nicaea.mid) |
+| `silent-night-6voice.mid` | *Silent Night*, F. X. Gruber | [stille_nacht.mid](https://www.mutopiaproject.org/ftp/GruberFX/stille_nacht/stille_nacht.mid) |
+| `abide-with-me-6voice.mid` | *Abide With Me* (Eventide), W. H. Monk | [eventide.mid](https://www.mutopiaproject.org/ftp/MonkWH/eventide/eventide.mid) |
+| `amazing-grace-6voice.mid` | *Amazing Grace* (New Britain), anonymous | [new_britain.mid](https://www.mutopiaproject.org/ftp/Anonymous/new_britain/new_britain.mid) |
+
+The four-part hymns have the melody doubled an octave up and the bass an octave
+down; no harmony is added. Tempos and instruments were chosen for this project.
+
+```
+python3 fill6.py nicaea.mid holy-holy-holy-6voice.mid \
+    "2t:19:105,2b:48:75,3t:48:75,3b:19:95,2t:73:70:12,3b:19:75:-12" \
+    "Holy, Holy, Holy (Dykes) - 6 voices for midi.prg" 88
+python3 fill6.py stille_nacht.mid silent-night-6voice.mid \
+    "2t:73:105,2b:48:75,3t:48:75,3b:19:95,2t:73:70:12,3b:19:75:-12" \
+    "Silent Night (Gruber) - 6 voices for midi.prg" 54
+python3 fill6.py eventide.mid abide-with-me-6voice.mid \
+    "2t:68:105,2b:48:75,3t:48:75,3b:19:95,2t:73:70:12,3b:19:75:-12" \
+    "Abide With Me (Monk) - 6 voices for midi.prg" 66
+python3 fill6.py new_britain.mid amazing-grace-6voice.mid \
+    "2t:73:105,2b:48:75,3t:48:75,3b:19:95,2t:48:70:12,3b:19:75:-12" \
+    "Amazing Grace (New Britain) - 6 voices for midi.prg" 72
+python3 fill6.py Sheep.mid sheep-may-safely-graze-6voice.mid \
+    "1:73:90,2:73:85,3:68:110,4:19:95,3:48:75:-12,4:48:65:12" \
+    "Sheep May Safely Graze (Bach) - 6 voices for midi.prg" 60
+python3 reduce6.py minuit_chretiens.mid minuit6.mid "2:0:0,4:1:0,3:2:0"
+python3 fill6.py minuit6.mid o-holy-night-6voice.mid "2:73:115,4:0:85,3:48:80" \
+    "O Holy Night (Adam) - 6 voices for midi.prg" 60
+```
+
+The `fill6.py` spec is a list of `source:program:velocity[:octave]`, described
+at the top of the script.
 
 **`penny-lane-6voice.mid`** (not included in this repository) — *Penny Lane*
 by John Lennon and Paul McCartney (The Beatles, 1967). The song is under
