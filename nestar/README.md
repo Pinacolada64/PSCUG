@@ -19,6 +19,10 @@ The [server](./server) folder has a file server written in Python. It lets a PET
 
 *A program loaded from the Python server with `@RUN"HELLO"`, then listed.*
 
+![A PET screen showing a short program being typed in, run and saved with @SAVE"SAVE FROM PET", then listed by @DIR](./vice-screen-2026123015092468.png)
+
+*A program typed on the PET and saved to the server with `@SAVE"SAVE FROM PET"`. `@DIR` then shows it next to `HELLO`.*
+
 [USAGE.md](./USAGE.md) explains the `@` commands you can type on the PET.
 
 [PROTOCOL.md](./PROTOCOL.md) describes how the PET and the server talk to each other.
